@@ -43,24 +43,24 @@ python scripts/build_dashboard.py              # dashboard PNG and Tableau extra
 
 The defects were put in on purpose. `data/raw/_answer_key_injected_defects.csv` lists each one, and the tests check that every one is caught.
 
-## How the pieces map to the job description
+## What this project covers
 
-| Requirement | Where it is in the project |
+| Area | Where it is in the project |
 |---|---|
-| End-to-end operating model for Valuation | `docs/01_as_is_process.md`, `docs/02_to_be_process.md`, `docs/04_raci.md` |
-| Data integrity within Valuation and with other areas | Reconciliation (`sql/05_reconciliation.sql`) and data checks (`sql/03_dq_checks.sql`) |
+| End-to-end valuation operating model | `docs/01_as_is_process.md`, `docs/02_to_be_process.md`, `docs/04_raci.md` |
+| Data integrity within valuation and with upstream systems | Reconciliation (`sql/05_reconciliation.sql`) and data checks (`sql/03_dq_checks.sql`) |
 | Standards, master data, governance and controls | `sql/01_master_data.sql`, `docs/05_controls_matrix.md` |
-| Translate business needs into specifications | `docs/03_business_requirements_BRD.md`, `docs/06_uat_test_cases.csv` |
-| Minimize disruption to actuarial reporting | Exceptions are kept out of the population, so bad data does not reach the report |
-| Advanced SQL | All of `sql/` |
-| Alteryx and Tableau | Spec in `alteryx/`, extracts and dashboard in `dashboard/` |
-| Insurance or actuarial knowledge | SOA-style mortality, net level premium reserves via commutation functions |
+| Business requirements and test cases | `docs/03_business_requirements_BRD.md`, `docs/06_uat_test_cases.csv` |
+| Protecting actuarial reporting | Exceptions are kept out of the valuation population, so bad data does not reach the report |
+| SQL pipeline | All of `sql/` |
+| Alteryx and Tableau | Workflow spec in `alteryx/`, extracts and dashboard image in `dashboard/` |
+| Insurance and actuarial logic | SOA-style mortality, net level premium reserves via commutation functions |
 | SDLC and Agile | `docs/08_agile_backlog.md` |
 
-## Limits, and what you still need to do
+## Known limitations
 
-- **The mortality table is a proxy.** Load the real SOA 2017 CSO file first (see `data/reference/README.md`). The reserve numbers mean nothing until you do.
-- **Alteryx and Tableau Public were not built here.** I could not run those tools in this environment. The Alteryx file is a step-by-step spec. For Tableau, import the CSVs in `dashboard/tableau_extracts/` as a text file and build the sheets yourself.
-- **The database is SQLite.** The SQL is plain enough to run in PostgreSQL or Snowflake with small changes (mainly the date functions in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`).
-- **Sign-off gate is not built.** Control C-18 is written, but the pipeline does not block sign-off yet. It is on the backlog.
-- **The valuation date is fixed in a few places.** `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql` use 2025-12-31. Move it to master data before you reuse this for another date.
+- **The mortality table is a proxy,** not the official SOA 2017 CSO file, so the reserve values are illustrative. `data/reference/README.md` explains how to swap in the real table.
+- **Alteryx and Tableau are documented, not packaged.** The Alteryx workflow is a step-by-step spec, and the Tableau view is provided as CSV extracts in `dashboard/tableau_extracts/` plus a dashboard image.
+- **The database is SQLite.** The SQL ports to PostgreSQL or Snowflake with small changes, mainly the date functions in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`.
+- **The sign-off gate is designed but not enforced yet.** Control C-18 is written, and blocking sign-off in the pipeline is on the backlog.
+- **The valuation date (2025-12-31) is fixed** in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`; moving it into master data is the next refactor.
