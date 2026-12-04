@@ -1,8 +1,8 @@
 # Life Insurance Valuation Data Integrity Platform
 
-A small, working version of the data side of a life insurer's valuation cycle. It takes a policy admin extract, cleans it, checks it, reconciles it to the valuation system, calculates net premium reserves, and shows the results on a control dashboard. The business architecture documents (process maps, requirements, RACI, controls matrix, UAT cases and backlog) sit alongside the code.
+I built this to learn how the data side of a life insurer's valuation cycle works end to end. I take a policy admin extract, clean it, check it, reconcile it to the valuation system, calculate net premium reserves, and show the results on a control dashboard. I also wrote the business architecture documents (process maps, requirements, RACI, controls matrix, UAT cases and backlog) and kept them next to the code.
 
-Everything is synthetic. The policies are made up, the mortality table is a proxy, and the cycle logs are generated.
+All of the data is synthetic. I generated the policies and the cycle logs myself, and I used a proxy mortality table.
 
 ## What is in here
 
@@ -15,12 +15,12 @@ scripts/tests/              control tests
 warehouse/                  SQLite database built by the pipeline
 dashboard/                  dashboard image and Tableau Public extract files
 docs/                       as-is, to-be, BRD, RACI, controls matrix, UAT cases, data dictionary, backlog
-alteryx/                    Alteryx workflow spec (see note below)
+alteryx/                    Alteryx workflow spec
 ```
 
-## How to run it
+## How I run it
 
-Needs Python 3.10 or later, with pandas, numpy and matplotlib.
+You need Python 3.10 or later, with pandas, numpy and matplotlib.
 
 ```bash
 pip install pandas numpy matplotlib
@@ -30,7 +30,7 @@ python scripts/tests/test_controls.py          # 11 control tests, should all pa
 python scripts/build_dashboard.py              # dashboard PNG and Tableau extracts
 ```
 
-## Results from the run
+## What I got from the run
 
 | Measure | Value |
 |---|---|
@@ -41,17 +41,17 @@ python scripts/build_dashboard.py              # dashboard PNG and Tableau extra
 | Recon breaks, admin vs valuation | 125 missing, 350 face, 249 status |
 | Control tests | 11 of 11 pass |
 
-The defects were put in on purpose. `data/raw/_answer_key_injected_defects.csv` lists each one, and the tests check that every one is caught.
+I put the defects in on purpose so I could prove the checks work. `data/raw/_answer_key_injected_defects.csv` lists each one, and my tests confirm that every one is caught.
 
 ## What this project covers
 
-| Area | Where it is in the project |
+| Area | Where I did it |
 |---|---|
 | End-to-end valuation operating model | `docs/01_as_is_process.md`, `docs/02_to_be_process.md`, `docs/04_raci.md` |
 | Data integrity within valuation and with upstream systems | Reconciliation (`sql/05_reconciliation.sql`) and data checks (`sql/03_dq_checks.sql`) |
 | Standards, master data, governance and controls | `sql/01_master_data.sql`, `docs/05_controls_matrix.md` |
 | Business requirements and test cases | `docs/03_business_requirements_BRD.md`, `docs/06_uat_test_cases.csv` |
-| Protecting actuarial reporting | Exceptions are kept out of the valuation population, so bad data does not reach the report |
+| Protecting actuarial reporting | I keep exceptions out of the valuation population, so bad data never reaches the report |
 | SQL pipeline | All of `sql/` |
 | Alteryx and Tableau | Workflow spec in `alteryx/`, extracts and dashboard image in `dashboard/` |
 | Insurance and actuarial logic | SOA-style mortality, net level premium reserves via commutation functions |
@@ -59,8 +59,8 @@ The defects were put in on purpose. `data/raw/_answer_key_injected_defects.csv` 
 
 ## Known limitations
 
-- **The mortality table is a proxy,** not the official SOA 2017 CSO file, so the reserve values are illustrative. `data/reference/README.md` explains how to swap in the real table.
-- **Alteryx and Tableau are documented, not packaged.** The Alteryx workflow is a step-by-step spec, and the Tableau view is provided as CSV extracts in `dashboard/tableau_extracts/` plus a dashboard image.
-- **The database is SQLite.** The SQL ports to PostgreSQL or Snowflake with small changes, mainly the date functions in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`.
-- **The sign-off gate is designed but not enforced yet.** Control C-18 is written, and blocking sign-off in the pipeline is on the backlog.
-- **The valuation date (2025-12-31) is fixed** in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`; moving it into master data is the next refactor.
+- **I used a proxy mortality table,** not the official SOA 2017 CSO file, so my reserve values are illustrative. I explain how to swap in the real table in `data/reference/README.md`.
+- **I documented Alteryx and Tableau rather than packaging them.** I wrote the Alteryx workflow as a step-by-step spec, and I export the Tableau data as CSV extracts in `dashboard/tableau_extracts/` along with a dashboard image.
+- **I built it on SQLite.** I kept the SQL plain, so it ports to PostgreSQL or Snowflake with small changes, mainly the date functions in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`.
+- **I designed the sign-off gate but have not enforced it yet.** Control C-18 is written, and blocking sign-off in the pipeline is next on my backlog.
+- **I fixed the valuation date at 2025-12-31** in `sql/03_dq_checks.sql` and `sql/04_valuation_population.sql`; moving it into master data is my next refactor.
