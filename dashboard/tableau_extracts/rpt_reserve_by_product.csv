@@ -1,0 +1,5 @@
+product_code,product_family,policies,face_amount,total_reserve,reserve_pct_of_face
+TERM10,Term,6266,1776151000.0,4249341.0,0.24
+TERM20,Term,12482,3569200000.0,53937735.0,1.51
+TERM30,Term,8538,2420894000.0,116190832.0,4.8
+WL_PERM,Whole Life,7869,857454000.0,134567106.0,15.69

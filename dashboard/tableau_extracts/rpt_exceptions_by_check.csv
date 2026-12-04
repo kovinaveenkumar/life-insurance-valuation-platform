@@ -1,0 +1,11 @@
+check_id,check_name,severity,root_cause_category,exception_count,open_count
+DQ01,Issue age missing,CRITICAL,Source data entry,200,200
+DQ02,Issue date missing,CRITICAL,Source data entry,100,100
+DQ03,Face amount out of range,CRITICAL,Source data entry,150,150
+DQ04,Status code not in master data,CRITICAL,Source data entry,100,100
+DQ05,Product code not in master data,CRITICAL,Mapping (master data),100,100
+DQ06,Duplicate policy id,CRITICAL,Interface load,100,100
+DQ08,Term policy without term years,WARNING,Source data entry,25,25
+REC01,Policy missing from valuation system,CRITICAL,Interface load,125,125
+REC02,Face amount differs admin vs valuation,CRITICAL,Interface load,350,350
+REC03,Status differs admin vs valuation,CRITICAL,Interface load,249,249

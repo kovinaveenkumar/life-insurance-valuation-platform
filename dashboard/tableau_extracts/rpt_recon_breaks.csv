@@ -1,0 +1,4 @@
+check_id,check_name,root_cause_category,exception_count
+REC01,Policy missing from valuation system,Interface load,125
+REC02,Face amount differs admin vs valuation,Interface load,350
+REC03,Status differs admin vs valuation,Interface load,249

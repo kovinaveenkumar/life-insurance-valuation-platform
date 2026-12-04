@@ -1,0 +1,8 @@
+stage_name,owner_team,avg_hours,max_hours,runs_with_rerun
+EXTRACT,Policy Admin IT,1.83,2.83,7
+STAGING,Data Engineering,0.88,1.22,7
+DQ_CHECKS,Data Engineering,0.37,0.57,7
+RECONCILIATION,Valuation Ops,0.6,0.9,7
+RESERVE_CALC,Valuation Ops,0.83,1.18,7
+ACTUARIAL_REVIEW,Actuarial,6.42,10.87,7
+SIGNOFF,Finance Controller,0.54,0.97,7

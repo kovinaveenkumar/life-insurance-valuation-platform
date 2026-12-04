@@ -1,0 +1,6 @@
+step_name,row_count
+A. Duplicate policy id (all copies held back),100
+"B. Critical data failure (missing, invalid or out of range)",650
+"C. Not in force (lapsed, death, surrendered or matured)",14145
+D. Included in valuation population,35155
+Total admin extract rows,50050

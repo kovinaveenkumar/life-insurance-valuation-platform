@@ -1,0 +1,19 @@
+test_id,requirement_id,area,test_steps,expected_result,actual_result_run_2025_12_31,status
+UAT-01,BR-01,Population,Run run_pipeline.py. Count rows in val_policy_ready.,Count equals line D of the population bridge.,35155 = 35155,PASS
+UAT-02,BR-01,Population,Check val_policy_ready for any status code that is not in force.,Zero rows.,0 rows,PASS
+UAT-03,BR-02,Master data,Look up each status code in dq_exceptions DQ04 results.,Only codes not in mdm_policy_status are flagged.,100 rows flagged (AC/X/ACT),PASS
+UAT-04,BR-03,Aliases,Find policies coded TRM20 or TRM10 in the admin extract.,Not flagged as DQ05. Staged as TERM20 or TERM10.,0 flagged for approved aliases,PASS
+UAT-05,BR-03,Aliases,Find policies coded TERM1O or WLPERM.,Flagged as DQ05 with root cause UNMAPPED_PRODUCT.,100 flagged,PASS
+UAT-06,BR-04,DQ checks,Check every dq_exceptions row.,Each row has check_id, severity and root_cause_tag.,No blank check_id or root_cause_tag,PASS
+UAT-07,BR-05,DQ checks,Find any CRITICAL admin exception policy in val_policy_ready.,Zero rows.,0 leaked,PASS
+UAT-08,BR-06,Reconciliation,Open rpt_recon_by_product.,Every product shows admin and valuation counts and face totals.,4 products shown with both sides,PASS
+UAT-09,BR-07,Reconciliation,Count REC01 to REC03 rows in dq_exceptions.,Every break has an exception row.,REC01 125 (matches injected), REC02 350, REC03 249,PASS
+UAT-10,BR-08,Bridge,Add up the population bridge lines.,Total equals the admin extract row count.,50050 = 50050,PASS
+UAT-11,BR-09,Cycle time,Open rpt_cycle_time_by_run.,12 monthly runs, each with total hours.,12 rows,PASS
+UAT-12,BR-10,Dashboard,Open dashboard/valuation_control_dashboard.png.,Shows KPIs and four panels with labels readable.,Checked visually after layout fix,PENDING_REVIEW
+UAT-13,BR-11,Reserves,Compute reserve at duration 0 for 2000 sample policies.,All reserves zero within 0.01.,max 0.000000,PASS
+UAT-14,BR-11,Reserves,Check for negative reserve amounts.,None.,min 0.0,PASS
+UAT-15,BR-11,Reserves,Term policy reserve after term end.,Zero.,0.00,PASS
+UAT-16,BR-12,Master data,Confirm valuation date and interest rate come from mdm_valuation_date.,Reserve calc reads 0.04 from master data.,0.04 read from mdm_valuation_date,PASS
+UAT-17,C-01,Controls,Compare extract row count to control total file.,Match before run starts.,Control total file not in synthetic set,NOT_RUN
+UAT-18,C-18,Controls,Check whether a run with critical exceptions can be signed off.,Sign-off blocked until exceptions are closed.,Sign-off step is manual in this build,NOT_IMPLEMENTED
